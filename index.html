@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>S Surya – Logo & Brand Designer</title>
+<meta name="claude:search" content="An animated single-page portfolio website for a logo and brand identity designer. Visitors see a headline with a rotating specialty, animated statistics, a skills marquee, four logo project panels that reveal as you scroll, an about section and contact links. Clean, professional style. Also called a designer portfolio or personal website.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=Fraunces:opsz,wght@9..144,400;9..144,600&display=swap">
+<style>
+:root{
+  --bg:#f3f4f6; --surface:#fff; --ink:#0f1720; --muted:#5a6572; --line:#d9dde3; --accent:#0e7c86; --accent2:#e2a93b;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0c1117;--surface:#141b23;--ink:#eef1f4;--muted:#9aa6b3;--line:#27313c;--accent:#3cc3cf;--accent2:#f0be5a}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0c1117;--surface:#141b23;--ink:#eef1f4;--muted:#9aa6b3;--line:#27313c;--accent:#3cc3cf;--accent2:#f0be5a}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 4rem);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.65 Manrope,system-ui,sans-serif;overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 1.25rem}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;letter-spacing:-.02em;line-height:1.05;margin:0}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+#bar{position:fixed;left:0;top:env(safe-area-inset-top,0px);height:3px;width:100%;background:var(--accent);transform:scaleX(0);transform-origin:left;z-index:40}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);transition:transform .35s ease}
+header.top.hide{transform:translateY(-110%)}
+header.top .wrap{display:flex;justify-content:space-between;align-items:center;height:4rem;font-weight:700}
+header.top nav{display:flex;gap:1.5rem;font-weight:500}
+header.top nav a{text-decoration:none;background:linear-gradient(var(--accent),var(--accent)) left bottom/0 2px no-repeat;transition:background-size .3s;padding-bottom:3px}
+header.top nav a:hover{background-size:100% 2px}
+.hero{padding:clamp(3rem,10vw,7rem) 0 clamp(2.5rem,6vw,4rem);position:relative}
+.hero h1{font-size:clamp(2.8rem,9vw,6.4rem);max-width:12ch}
+.line{display:block;overflow:hidden;padding-bottom:.08em}
+.line>span{display:block;animation:up .9s cubic-bezier(.2,.8,.2,1) both}
+.line:nth-child(2)>span{animation-delay:.12s}.line:nth-child(3)>span{animation-delay:.24s}
+@keyframes up{from{transform:translateY(105%)}}
+.role{margin-top:1.75rem;font-size:clamp(1.15rem,3vw,1.5rem);color:var(--muted);display:flex;gap:.5ch;flex-wrap:wrap;animation:fade 1s .6s both}
+.rotor{display:inline-block;height:1.65em;overflow:hidden;vertical-align:bottom;color:var(--accent);font-weight:700}
+.rotor ul{list-style:none;margin:0;padding:0;animation:rot 9s infinite cubic-bezier(.7,0,.2,1)}
+.rotor li{height:1.65em}
+@keyframes rot{0%,28%{transform:translateY(0)}33%,61%{transform:translateY(-1.65em)}66%,94%{transform:translateY(-3.3em)}100%{transform:translateY(-4.95em)}}
+@keyframes fade{from{opacity:0}}
+.orb{position:absolute;border-radius:50%;pointer-events:none;z-index:-1}
+.orb.a{width:min(38vw,26rem);aspect-ratio:1;right:-6%;top:6%;background:var(--accent);opacity:.16;animation:float 9s ease-in-out infinite}
+.orb.b{width:min(18vw,11rem);aspect-ratio:1;right:22%;top:52%;background:var(--accent2);opacity:.35;animation:float 7s ease-in-out -3s infinite}
+@keyframes float{50%{transform:translate(-1.2rem,1.6rem) scale(1.05)}}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;padding:2rem 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stats b{display:block;font:600 clamp(2rem,7vw,3.6rem)/1 Fraunces,Georgia,serif;font-variant-numeric:tabular-nums}
+.stats span{color:var(--muted);font-size:.95rem}
+.marquee{overflow:hidden;padding:1.75rem 0;border-bottom:1px solid var(--line);color:var(--muted);font-weight:700;font-size:1.15rem}
+.marquee div{display:flex;gap:3rem;width:max-content;animation:scroll 28s linear infinite}
+.marquee:hover div{animation-play-state:paused}
+@keyframes scroll{to{transform:translateX(-50%)}}
+section.block{padding:clamp(3.5rem,9vw,6rem) 0 0}
+section.block>.wrap>h2,.block h2{font-size:clamp(2rem,6vw,3.4rem);margin-bottom:2rem}
+.project{display:grid;gap:0;background:var(--surface);border:1px solid var(--line);border-radius:1.25rem;overflow:hidden;margin-bottom:1.5rem;text-decoration:none;transition:transform .35s ease,box-shadow .35s ease}
+.project:hover{transform:translateY(-6px);box-shadow:0 22px 40px -22px rgba(15,23,32,.45)}
+.art{min-height:16rem;position:relative;overflow:hidden;clip-path:inset(0 100% 0 0);transition:clip-path 1.1s cubic-bezier(.7,0,.2,1)}
+.in .art,.no-js .art{clip-path:inset(0)}
+.art b{position:absolute;display:block;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.project:hover .art b:nth-child(1){transform:translate(.8rem,-.6rem) rotate(6deg)}
+.project:hover .art b:nth-child(2){transform:translate(-.8rem,.6rem) rotate(-6deg)}
+.info{padding:1.75rem;display:flex;flex-direction:column;justify-content:center;gap:.75rem}
+.info h3{font-size:clamp(1.8rem,4vw,2.4rem)}
+.info p{margin:0;color:var(--muted);max-width:30rem}
+.tags{font-weight:700;font-size:.9rem;color:var(--accent)}
+.go{display:inline-flex;align-items:center;gap:.5rem;font-weight:700;margin-top:.25rem}
+.go i{display:inline-grid;place-items:center;width:2.2rem;height:2.2rem;border-radius:50%;background:var(--ink);color:var(--bg);font-style:normal;transition:transform .35s}
+.project:hover .go i{transform:translateX(.4rem)}
+@media (min-width:780px){.project{grid-template-columns:1.15fr 1fr}.project:nth-of-type(even) .art{order:2}.info{padding:2.5rem}}
+.p1 .art{background:#173b4a}.p2 .art{background:#f0d9c4}.p3 .art{background:#d6e6e3}.p4 .art{background:#27313c}
+.p1 .art b:nth-child(1){width:52%;aspect-ratio:1;border-radius:50%;background:var(--accent2);left:12%;top:16%}
+.p1 .art b:nth-child(2){width:32%;aspect-ratio:1;background:#3cc3cf;right:12%;bottom:12%;border-radius:.8rem}
+.p2 .art b:nth-child(1){width:68%;height:32%;background:#0e7c86;left:-8%;top:20%;border-radius:0 5rem 5rem 0}
+.p2 .art b:nth-child(2){width:38%;height:32%;background:#0f1720;right:8%;bottom:14%;border-radius:5rem 0 0 5rem}
+.p3 .art b:nth-child(1){width:44%;aspect-ratio:1;background:#0f1720;left:10%;top:14%;border-radius:50% 50% 0 50%}
+.p3 .art b:nth-child(2){width:34%;aspect-ratio:1;background:#0e7c86;right:10%;bottom:12%;border-radius:50% 0 50% 50%}
+.p4 .art b:nth-child(1){width:64%;height:12%;background:#eef1f4;left:10%;top:22%;border-radius:2rem}
+.p4 .art b:nth-child(2){width:44%;height:12%;background:#3cc3cf;left:10%;top:44%;border-radius:2rem}
+.p4 .art b:nth-child(3){width:28%;height:12%;background:#f0be5a;left:10%;top:66%;border-radius:2rem}
+.cols{display:grid;gap:2.5rem}
+.cols p{margin:0 0 1rem;max-width:36rem}
+.skills{list-style:none;padding:0;margin:0}
+.skills li{padding:.9rem 0;border-top:1px solid var(--line);display:flex;justify-content:space-between}
+.skills li:last-child{border-bottom:1px solid var(--line)}
+.skills li span{color:var(--muted)}
+@media (min-width:780px){.cols{grid-template-columns:1.2fr 1fr;gap:4rem}}
+.mail{display:inline-block;font:600 clamp(1.7rem,7vw,4rem)/1.1 Fraunces,Georgia,serif;letter-spacing:-.02em;text-decoration:none;word-break:break-word;background:linear-gradient(var(--accent),var(--accent)) left bottom/100% 4px no-repeat;transition:background-size .5s cubic-bezier(.7,0,.2,1)}
+.mail:hover{background-size:0 4px;background-position:right bottom}
+.links{display:flex;flex-wrap:wrap;gap:1.25rem;margin-top:1.5rem;font-weight:700}
+footer{padding:4rem 0 2.5rem;color:var(--muted);font-size:.95rem}
+.js .rv{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0s)}
+.js .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+  .js .rv{opacity:1;transform:none}.art{clip-path:inset(0)}
+  .rotor ul{transform:none}
+}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<header class="top"><div class="wrap">
+  <strong>S Surya</strong>
+  <nav><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+</div></header>
+
+<main class="wrap">
+  <section class="hero">
+    <i class="orb a"></i><i class="orb b"></i>
+    <h1><span class="line"><span>Logos that</span></span><span class="line"><span>make brands</span></span><span class="line"><span>memorable.</span></span></h1>
+    <p class="role">S Surya, specializing in
+      <span class="rotor" aria-hidden="true"><ul><li>logo design</li><li>brand identity</li><li>brand guidelines</li><li>logo design</li></ul></span>
+      <span class="sr" style="position:absolute;left:-9999px">logo design, brand identity and brand guidelines</span>
+    </p>
+  </section>
+
+</main>
+
+<div class="marquee" aria-hidden="true"><div>
+  <span>Logo design</span><span>Wordmarks</span><span>Typography</span><span>Color palettes</span><span>Brand guidelines</span><span>Business cards</span><span>Mockups</span><span>Illustrator</span>
+  <span>Logo design</span><span>Wordmarks</span><span>Typography</span><span>Color palettes</span><span>Brand guidelines</span><span>Business cards</span><span>Mockups</span><span>Illustrator</span>
+</div></div>
+
+<main class="wrap">
+  <section class="block" id="work">
+    <h2 class="rv">Concept work</h2>
+    <a class="project p1 rv" href="#contact"><div class="art" aria-hidden="true"><b></b><b></b></div>
+      <div class="info"><span class="tags">Concept logo, wordmark</span><h3>Northwind Coffee</h3><p>A warm wordmark and badge logo for a neighborhood coffee roaster, built to work on cups, bags and signs.</p><span class="go">Get a logo like this <i>→</i></span></div></a>
+    <a class="project p2 rv" href="#contact"><div class="art" aria-hidden="true"><b></b><b></b></div>
+      <div class="info"><span class="tags">Concept logo, packaging</span><h3>Moss &amp; Co.</h3><p>A leaf-inspired logo and label system for an urban plant shop, with a matching color palette.</p><span class="go">Get a logo like this <i>→</i></span></div></a>
+    <a class="project p3 rv" href="#contact"><div class="art" aria-hidden="true"><b></b><b></b></div>
+      <div class="info"><span class="tags">Concept logo, monogram</span><h3>Atlas Fitness</h3><p>A bold monogram and icon set for a local fitness studio, readable from far away and tiny on a phone.</p><span class="go">Get a logo like this <i>→</i></span></div></a>
+    <a class="project p4 rv" href="#contact"><div class="art" aria-hidden="true"><b></b><b></b><b></b></div>
+      <div class="info"><span class="tags">Concept logo, mascot</span><h3>Pixel Pup</h3><p>A friendly mascot logo for a pet-care startup, with matching social media profile icons.</p><span class="go">Get a logo like this <i>→</i></span></div></a>
+  </section>
+
+  <section class="block" id="about">
+    <h2 class="rv">About</h2>
+    <div class="cols">
+      <div class="rv"><p>I design logos and brand identities for small businesses and startups, turning a simple idea into a mark people recognize.</p>
+      <p>I start with the story behind your business, sketch many ideas, and refine the best one until it works at any size, in color or in black and white. I take on a few freelance logo projects each month.</p></div>
+      <ul class="skills rv" style="--d:.15s">
+        <li>Logo design <span>Wordmarks, icons</span></li><li>Brand identity <span>Colors, fonts</span></li><li>Brand guidelines <span>Rules, usage</span></li><li>Social media kits <span>Profiles, banners</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block" id="contact">
+    <h2 class="rv">Let’s work together</h2>
+    <a class="mail rv" href="mailto:suryasanjeevi0404@gmail.com">suryasanjeevi0404@gmail.com</a>
+    <div class="links rv"><a href="https://www.linkedin.com/in/surya-sanjeevi-972361303" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.instagram.com/mr_shadow.05_" target="_blank" rel="noopener">Instagram</a></div>
+  </section>
+  <footer>© 2026 S Surya</footer>
+</main>
+
+<script>
+(function(){
+  var d=document.documentElement; d.classList.add('js');
+  var bar=document.getElementById('bar'), head=document.querySelector('header.top'), last=0, tick=false;
+  function onScroll(){
+    var y=window.scrollY, h=d.scrollHeight-window.innerHeight;
+    bar.style.transform='scaleX('+(h>0?Math.min(y/h,1):0)+')';
+    head.classList.toggle('hide', y>last && y>120); last=y; tick=false;
+  }
+  window.addEventListener('scroll',function(){ if(!tick){tick=true;requestAnimationFrame(onScroll);} },{passive:true});
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function count(el){
+    var to=+el.dataset.to, suf=el.dataset.suffix||'';
+    if(reduce){el.textContent=to+suf;return;}
+    var t0=null;
+    (function step(t){ t0=t0||t; var p=Math.min((t-t0)/1400,1), e=1-Math.pow(1-p,3);
+      el.textContent=Math.round(to*e)+suf; if(p<1)requestAnimationFrame(step); })(performance.now());
+  }
+  if(!('IntersectionObserver' in window)){
+    d.classList.add('no-js'); document.querySelectorAll('.rv').forEach(function(e){e.classList.add('in')});
+    document.querySelectorAll('[data-to]').forEach(function(e){e.textContent=e.dataset.to+(e.dataset.suffix||'')});
+    return;
+  }
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(en){
+      if(!en.isIntersecting)return;
+      en.target.classList.add('in');
+      en.target.querySelectorAll('[data-to]').forEach(count);
+      io.unobserve(en.target);
+    });
+  },{threshold:.2});
+  document.querySelectorAll('.rv').forEach(function(e){io.observe(e)});
+})();
+</script>
+</body>
+</html>
